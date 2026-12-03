@@ -1,12 +1,14 @@
 # Takım Notu (Grup 13)
 
+> **Bu repo ortak çalışma reposu değil.** Herkes bu klasördeki yönergeyi ve iskeleti kendi AI ajanına verir; amaç, 4 kişinin kodunun aynı yapıda ve aynı kurallarla yazılması. Asıl proje reposunu grup başkanı açar; kod oraya katkı olarak (kendi dalınızda) eklenir.
+
 Önce oku: `docs/superpowers/specs/2026-12-03-ecommerce-design.md` (şema, kurallar, kararlar).
 AI ajanına: "Bu dosyayı ve tasarım dokümanını oku. Ben Kişi N'im, yalnızca Kişi N bölümündekileri yazarım."
 
 **Kurallar:** SQL sadece `PreparedStatement`. Klavye sadece `ConsoleInput`. Renk sadece `ConsoleUI`. Javadoc zorunlu. `main`'e doğrudan push yok, dal adı `feature/kisiN-konu`. Başkasının dosyasını düzenleme; ihtiyacın varsa o kişiden iste. Birleştirmeden önce `build.bat` hatasız çalışmalı. Kendi sabitlerini kendi sınıfına yaz (ortak `Constants` yok).
 
 ## Başlamadan önce (herkes, sırayla)
-1. `git clone https://github.com/Zararda/OOP-grup-13.git`, sonra `git checkout -b feature/kisiN-konu`.
+1. Grup başkanının reposunu klonla (adresi başkandan al), sonra `git checkout -b feature/kisiN-konu`. Bu referans repodaki iskelet (`src/`, `sql/`, `build.bat`, `run.bat`, `.gitignore`, `.gitattributes`, `docs/`) başkanın reposuna **bir kez** kopyalanır (başkan ya da Kişi 4); kimse kendi iskeletini ayrı oluşturmaz, yoksa kodlar birbirinden ayrışır.
 2. `java -version` ve `javac -version`: ikisi de **11 veya üstü**, dördünüzde aynı ana sürüm. `javac` yoksa JDK kurulu değildir.
 3. MySQL çalışıyor, `myuser` / `1234` ile bağlanılıyor. `sql/schema.sql` dosyasını çalıştır; veritabanı adı **`group13_ecommerce`**. `CREATE DATABASE` yetki hatası verirse veritabanını bir kez root ile oluştur.
 4. MySQL Connector/J jar'ı `lib/` içinde olmalı (MySQL sürümüne uygun). Tek kişi koyup commit eder, diğerleri çeker.
