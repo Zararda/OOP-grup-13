@@ -5,6 +5,20 @@ AI ajanına: "Bu dosyayı ve tasarım dokümanını oku. Ben Kişi N'im, yalnız
 
 **Kurallar:** SQL sadece `PreparedStatement`. Klavye sadece `ConsoleInput`. Renk sadece `ConsoleUI`. Javadoc zorunlu. `main`'e doğrudan push yok, dal adı `feature/kisiN-konu`. Başkasının dosyasını düzenleme; ihtiyacın varsa o kişiden iste. Birleştirmeden önce `build.bat` hatasız çalışmalı. Kendi sabitlerini kendi sınıfına yaz (ortak `Constants` yok).
 
+## Başlamadan önce (herkes, sırayla)
+1. `git clone https://github.com/Zararda/OOP-grup-13.git`, sonra `git checkout -b feature/kisiN-konu`.
+2. `java -version` ve `javac -version`: ikisi de **11 veya üstü**, dördünüzde aynı ana sürüm. `javac` yoksa JDK kurulu değildir.
+3. MySQL çalışıyor, `myuser` / `1234` ile bağlanılıyor. `sql/schema.sql` dosyasını çalıştır; veritabanı adı **`group13_ecommerce`**. `CREATE DATABASE` yetki hatası verirse veritabanını bir kez root ile oluştur.
+4. MySQL Connector/J jar'ı `lib/` içinde olmalı (MySQL sürümüne uygun). Tek kişi koyup commit eder, diğerleri çeker.
+5. `build.bat`, sonra `run.bat`. Başlıkta "Göktuğ Ateş", bir yıldız satırı ve bağlantı mesajı görünmeli. Renkler için **Windows Terminal** kullan, eski `cmd.exe` ham `[32m` yazabilir.
+
+## Bilinen açık noktalar
+- `build.bat` ve `schema.sql` henüz hiç denenmedi. Hata çıkarsa gruba yaz, ilk deneyen düzeltir.
+- Seed verisi (45 ürün, `cust`/`sell`/`admin`, örnek sipariş/rating) yok; Kişi 1 yazacak. Şifre hash'leri `PasswordHasher`'dan gelmeli, düz metin olmaz.
+- README'yi grup **elle** yazar (AI yazamaz). Gerekenler: grup no ve üyeler, proje açıklaması, ne yapıldı, kurulum, çalıştırma adımları.
+- Paket adı `group13`. Değişecekse kodlar çoğalmadan, bugün karar verilmeli.
+- Teslim zip'inde 4 kişinin dosyaları aynı olmalı; son zip'i Kişi 4 hazırlar.
+
 ## Kişi 1 – Altyapı, güvenlik, UI çekirdeği
 Yaz: `sql/` (tam şema + 45 ürün + `cust/sell/admin` + örnek sipariş/rating, PBKDF2 hash'li), `PasswordHasher`, `AuthService`, `InputValidator`, `ConsoleUI` (animasyon, tablo), hesap ayarları + `UndoManager`/`action_log`.
 Hazır iskelet: `DatabaseConnection`, `ConsoleInput`, `ConsoleUI`, `Menu`, `build.bat`, `run.bat`.
